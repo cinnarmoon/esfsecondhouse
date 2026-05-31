@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>办理租赁</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: white; margin: 0; }
+        form { background: white; padding: 30px; max-width: 500px; margin: 0 auto; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; color: #333; }
+        input, select { width: 100%; padding: 10px; box-sizing: border-box; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+        button { width: 100%; padding: 12px; background-color: #667eea; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; font-weight: bold; }
+        button:hover { background-color: #5a6fd6; }
+        h2 { text-align: center; color: #333; margin-bottom: 25px; }
+    </style>
+</head>
+<body>
+
+<form action="/rent/submit" method="post">
+    <h2>📝 租赁登记</h2>
+
+    <div class="form-group">
+        <label>房屋ID (House ID):</label>
+        <input type="number" name="houseId" 
+               th:value="${selectedHouseId}" 
+               th:readonly="${selectedHouseId != null}"
+               placeholder="请输入房屋ID (例如: 1)" 
+               required 
+               th:style="${selectedHouseId != null ? 'background-color: #e9ecef; cursor: not-allowed;' : ''}">
+    </div>
+
+    <div class="form-group">
+        <label>选择租客 (Select User):</label>
+        <select name="userId" required>
+            <option value="">-- 请选择租客 --</option>
+            <option th:each="user : ${users}" 
+                    th:value="${user.userId}"
+                    th:text="${user.name + ' (' + user.phone + ')'}"></option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label>出租日期 (Rent Date):</label>
+        <input type="date" name="rentDate" th:value="${#temporals.format(#temporals.createToday(), 'yyyy-MM-dd')}" required>
+    </div>
+
+    <div class="form-group">
+        <label>预计归还 (Return Date):</label>
+        <input type="date" name="returnDate" required>
+    </div>
+
+    <button type="submit">提交申请</button>
+</form>
+
+</body>
+</html>

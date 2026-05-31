@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>二手房中介管理系统</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .header h1 {
+            font-size: 28px;
+        }
+        .role-selector {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .role-selector label {
+            font-size: 16px;
+        }
+        .role-selector select {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+        .role-selector button {
+            padding: 10px 20px;
+            background: white;
+            color: #667eea;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        .role-selector button:hover {
+            transform: scale(1.05);
+        }
+        .tabs {
+            display: flex;
+            background: #f8f9fa;
+            border-bottom: 2px solid #e9ecef;
+            flex-wrap: wrap;
+        }
+        .tab {
+            padding: 18px 25px;
+            cursor: pointer;
+            font-size: 16px;
+            border: none;
+            background: none;
+            transition: 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        .tab:hover {
+            background: #e9ecef;
+        }
+        .tab.active {
+            background: white;
+            border-bottom: 3px solid #667eea;
+            color: #667eea;
+            font-weight: bold;
+        }
+        .content {
+            padding: 30px;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        .section-title {
+            font-size: 22px;
+            color: #333;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #667eea;
+        }
+        .card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 5px;
+        }
+        .btn-primary {
+            background: #667eea;
+            color: white;
+        }
+        .btn-success {
+            background: #28a745;
+            color: white;
+        }
+        .btn-warning {
+            background: #ffc107;
+            color: #333;
+        }
+        .btn-danger {
+            background: #dc3545;
+            color: white;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .iframe-container {
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 15px;
+        }
+        iframe {
+            width: 100%;
+            height: 550px;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏠 二手房中介管理系统</h1>
+            <form class="role-selector" method="post" action="/switchRole">
+                <label>当前身份：<strong th:text="${session.showName}"></strong></label>
+                <select name="role">
+                    <option value="user" th:selected="${session.role == 'user'}">👤 租客</option>
+                    <option value="owner" th:selected="${session.role == 'owner'}">🏢 房东</option>
+                    <option value="admin" th:selected="${session.role == 'admin'}">👑 管理员</option>
+                </select>
+                <button type="submit">切换</button>
+            </form>
+        </div>
+
+        <div class="tabs">
+            <!-- 租客功能 -->
+            <button class="tab active" data-url="/house/list" th:if="${session.role == 'user'}">🔍 查询房源</button>
+            <button class="tab" data-url="/rent/form" th:if="${session.role == 'user'}">📝 申请租房</button>
+            <button class="tab" data-url="/rent/list" th:if="${session.role == 'user'}">📋 我的租赁</button>
+            
+            <!-- 房东功能 -->
+            <button class="tab active" data-url="/house/list" th:if="${session.role == 'owner'}">🏢 房源管理</button>
+            <button class="tab" data-url="/house/add" th:if="${session.role == 'owner'}">➕ 发布房源</button>
+            <button class="tab" data-url="/rent/list" th:if="${session.role == 'owner'}">📋 租赁审批</button>
+            
+            <!-- 管理员功能 -->
+            <button class="tab active" data-url="/house/list" th:if="${session.role == 'admin'}">🏠 房源管理</button>
+            <button class="tab" data-url="/owner/list" th:if="${session.role == 'admin'}">🏢 房东管理</button>
+            <button class="tab" data-url="/user/list" th:if="${session.role == 'admin'}">👤 租客管理</button>
+            <button class="tab" data-url="/rent/list" th:if="${session.role == 'admin'}">📋 租赁记录</button>
+            <button class="tab" data-url="/charge/list" th:if="${session.role == 'admin'}">💰 收费管理</button>
+            <button class="tab" data-url="/stats/view" th:if="${session.role == 'admin'}">� 统计报表</button>
+        </div>
+
+        <div class="content">
+            <div class="iframe-container">
+                <iframe id="mainFrame" th:src="@{/house/list}"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const mainFrame = document.getElementById('mainFrame');
+        
+        // 切换到申请租房页面，带houseId参数
+        function switchToRentForm(houseId) {
+            // 找到申请租房的标签并激活它
+            const tabs = document.querySelectorAll('.tab');
+            tabs.forEach(t => {
+                t.classList.remove('active');
+                if (t.getAttribute('data-url') === '/rent/form') {
+                    t.classList.add('active');
+                }
+            });
+            
+            // 加载带参数的页面
+            mainFrame.src = '/rent/form?houseId=' + houseId;
+        }
+        
+        // 标签页切换逻辑
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有激活状态
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                
+                // 激活当前标签
+                this.classList.add('active');
+                
+                // 加载对应页面
+                const url = this.getAttribute('data-url');
+                mainFrame.src = url;
+            });
+        });
+    </script>
+</body>
+</html>

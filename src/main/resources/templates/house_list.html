@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>房源管理</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 15px; background-color: white; margin: 0; }
+        h2 { color: #333; border-bottom: 2px solid #667eea; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; margin-top: 0; }
+
+        /* 按钮通用样式 */
+        .btn { padding: 6px 12px; text-decoration: none; border-radius: 4px; font-size: 13px; color: white; display: inline-block; border: none; cursor: pointer; transition: 0.2s; }
+        .btn-primary { background-color: #667eea; }
+        .btn-success { background-color: #28a745; font-size: 15px; padding: 8px 15px; }
+        .btn-warning { background-color: #ffc107; color: black; }
+        .btn-danger { background-color: #dc3545; }
+        .btn-gray { background-color: #6c757d; }
+        .btn:hover { opacity: 0.85; }
+
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #ddd; }
+        th { background-color: #667eea; color: white; font-weight: 600; }
+        tr:hover { background-color: #f1f3f5; }
+
+        .badge { padding: 4px 8px; border-radius: 12px; font-size: 12px; font-weight: bold; color: white; }
+        .badge-green { background-color: #28a745; }
+        .badge-red { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+
+<div>
+    <h2>
+        📂 房源列表
+        <a th:if="${session.role == 'admin'}" href="/house/add" class="btn btn-success">+ 新增房源</a>
+    </h2>
+    <!-- 【新增】搜索表单 -->
+    <div style="margin: 20px 0; display: flex; gap: 10px;">
+        <form action="/house/list" method="get" style="display: flex; gap: 10px; width: 100%;">
+            <!-- 输入框：th:value 确保搜索后文字不消失 -->
+            <input type="text" name="keyword" th:value="${keyword}"
+                   placeholder="🔍 输入房屋名称、房东或状态..."
+                   style="padding: 8px; width: 300px; border: 1px solid #ccc; border-radius: 4px;">
+
+            <button type="submit" class="btn btn-primary">搜索</button>
+
+            <!-- 重置按钮：点击直接跳回 /house/list (清空条件) -->
+            <a href="/house/list" class="btn btn-gray" style="line-height: 1.5;">重置</a>
+        </form>
+    </div>
+    <div th:if="${#lists.isEmpty(houses)}" style="text-align: center; padding: 20px; color: #999;">
+        <p>暂无数据，请点击右上角新增。</p>
+    </div>
+
+    <table th:if="${not #lists.isEmpty(houses)}">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>房屋名称</th>
+            <th>房东</th>
+            <th>户型</th>
+            <th>状态</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="h : ${houses}">
+            <!-- 对应 SQL 视图的列名 -->
+            <td th:text="${h['house_id']}"></td>
+            <td th:text="${h['house_name']}"></td>
+            <td th:text="${h['owner_name']}"></td>
+            <td th:text="${h['type_name']}"></td>
+            <td>
+                <span th:class="${h['status'] == '已租' ? 'badge badge-red' : 'badge badge-green'}"
+                      th:text="${h['status']}">
+                </span>
+            </td>
+            <td>
+                <!-- 管理员：编辑/删除 -->
+                <div th:if="${session.role == 'admin'}">
+                    <a th:href="@{/house/edit/{id}(id=${h['house_id']})}" class="btn btn-warning">编辑</a>
+                    <a th:href="@{/house/delete/{id}(id=${h['house_id']})}"
+                       class="btn btn-danger"
+                       onclick="return confirm('⚠️ 确定要删除该房源吗？\n如果该房屋有租赁记录，删除可能会失败。');">删除</a>
+                </div>
+                <!-- 租客：未租状态显示申请按钮 -->
+                <button th:if="${session.role == 'user' and h['status'] == '未租'}"
+                   class="btn btn-success"
+                   th:onclick="|applyForRent(${h['house_id']})|">
+                    📝 申请租房
+                </button>
+                <!-- 租客：已租状态显示已租 -->
+                <span th:if="${session.role == 'user' and h['status'] == '已租'}"
+                      style="color: #999;">已租出</span>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<script th:if="${session.role == 'user'}">
+function applyForRent(houseId) {
+    // 如果在iframe中，尝试通知父页面
+    if (window.parent && window.parent !== window) {
+        window.parent.switchToRentForm(houseId);
+    } else {
+        // 不在iframe中，直接跳转
+        window.location.href = '/rent/form?houseId=' + houseId;
+    }
+}
+</script>
+
+</body>
+</html>
