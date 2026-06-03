@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>二手房中介管理系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -11,198 +12,315 @@
             box-sizing: border-box;
         }
         body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #F8FAFC;
             min-height: 100vh;
-            padding: 20px;
         }
-        .container {
-            max-width: 1400px;
-            margin: 0 auto;
-            background: white;
-            border-radius: 15px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
-            overflow: hidden;
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
         }
         .header {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 25px 30px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .header h1 {
-            font-size: 28px;
-        }
-        .role-selector {
-            display: flex;
-            align-items: center;
-            gap: 15px;
-        }
-        .role-selector label {
-            font-size: 16px;
-        }
-        .role-selector select {
-            padding: 10px 15px;
-            border: none;
-            border-radius: 8px;
-            font-size: 15px;
-            cursor: pointer;
-        }
-        .role-selector button {
-            padding: 10px 20px;
             background: white;
-            color: #667eea;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 72px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .logo-icon svg {
+            width: 22px;
+            height: 22px;
+            color: white;
+        }
+        .logo-text {
+            font-size: 20px;
+            font-weight: 700;
+            color: #134E4A;
+        }
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 8px 16px;
+            background: #F0FDFA;
+            border-radius: 10px;
+        }
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        .user-details {
+            display: flex;
+            flex-direction: column;
+        }
+        .user-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: #134E4A;
+        }
+        .user-role {
+            font-size: 12px;
+            color: #5D7A75;
+        }
+        .role-switcher {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .role-switcher select {
+            padding: 10px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 8px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        .role-switcher select:focus {
+            outline: none;
+            border-color: #0F766E;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.1);
+        }
+        .role-switcher button {
+            padding: 10px 20px;
+            background: #0F766E;
+            color: white;
             border: none;
             border-radius: 8px;
-            font-size: 15px;
+            font-size: 14px;
+            font-weight: 600;
             cursor: pointer;
-            font-weight: bold;
-            transition: 0.3s;
+            transition: all 0.2s ease;
         }
-        .role-selector button:hover {
-            transform: scale(1.05);
+        .role-switcher button:hover {
+            background: #0D5F58;
+            transform: translateY(-1px);
+        }
+        .main-content {
+            flex: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            width: 100%;
+            padding: 24px 32px;
         }
         .tabs {
             display: flex;
-            background: #f8f9fa;
-            border-bottom: 2px solid #e9ecef;
-            flex-wrap: wrap;
+            gap: 4px;
+            background: #F1F5F9;
+            padding: 6px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            overflow-x: auto;
         }
         .tab {
-            padding: 18px 25px;
+            padding: 12px 20px;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 14px;
+            font-weight: 500;
             border: none;
-            background: none;
-            transition: 0.3s;
-            border-bottom: 3px solid transparent;
+            background: transparent;
+            border-radius: 8px;
+            color: #64748B;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 8px;
         }
         .tab:hover {
-            background: #e9ecef;
+            background: #E2E8F0;
+            color: #134E4A;
         }
         .tab.active {
             background: white;
-            border-bottom: 3px solid #667eea;
-            color: #667eea;
-            font-weight: bold;
+            color: #0F766E;
+            font-weight: 600;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
         }
-        .content {
-            padding: 30px;
-        }
-        .tab-content {
-            display: none;
-        }
-        .tab-content.active {
-            display: block;
-        }
-        .section-title {
-            font-size: 22px;
-            color: #333;
-            margin-bottom: 20px;
-            padding-bottom: 10px;
-            border-bottom: 2px solid #667eea;
-        }
-        .card {
-            background: #f8f9fa;
-            border-radius: 10px;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-        .btn {
-            padding: 10px 20px;
-            border: none;
-            border-radius: 8px;
-            cursor: pointer;
-            font-size: 14px;
-            font-weight: bold;
-            transition: 0.3s;
-            text-decoration: none;
-            display: inline-block;
-            margin: 5px;
-        }
-        .btn-primary {
-            background: #667eea;
-            color: white;
-        }
-        .btn-success {
-            background: #28a745;
-            color: white;
-        }
-        .btn-warning {
-            background: #ffc107;
-            color: #333;
-        }
-        .btn-danger {
-            background: #dc3545;
-            color: white;
-        }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        .tab svg {
+            width: 18px;
+            height: 18px;
         }
         .iframe-container {
-            border: 2px solid #e9ecef;
-            border-radius: 10px;
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
             overflow: hidden;
-            margin-top: 15px;
+            height: calc(100vh - 220px);
+            min-height: 500px;
         }
         iframe {
             width: 100%;
-            height: 550px;
+            height: 100%;
             border: none;
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="header">
-            <h1>🏠 二手房中介管理系统</h1>
-            <form class="role-selector" method="post" action="/switchRole">
-                <label>当前身份：<strong th:text="${session.showName}"></strong></label>
-                <select name="role">
-                    <option value="user" th:selected="${session.role == 'user'}">👤 租客</option>
-                    <option value="owner" th:selected="${session.role == 'owner'}">🏢 房东</option>
-                    <option value="admin" th:selected="${session.role == 'admin'}">👑 管理员</option>
-                </select>
-                <button type="submit">切换</button>
-            </form>
-        </div>
+    <div class="app-container">
+        <header class="header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                        </svg>
+                    </div>
+                    <span class="logo-text">二手房中介管理系统</span>
+                </div>
+                <div class="user-section">
+                    <div class="user-info">
+                        <div class="user-avatar" th:text="${#strings.substring(session.showName, 0, 1)}">管</div>
+                        <div class="user-details">
+                            <span class="user-name" th:text="${session.showName}">管理员</span>
+                            <span class="user-role">
+                                <span th:if="${session.role == 'admin'}">管理员</span>
+                                <span th:if="${session.role == 'owner'}">房东</span>
+                                <span th:if="${session.role == 'user'}">租客</span>
+                            </span>
+                        </div>
+                    </div>
+                    <form class="role-switcher" method="post" action="/switchRole">
+                        <select name="role">
+                            <option value="user" th:selected="${session.role == 'user'}">租客</option>
+                            <option value="owner" th:selected="${session.role == 'owner'}">房东</option>
+                            <option value="admin" th:selected="${session.role == 'admin'}">管理员</option>
+                        </select>
+                        <button type="submit">切换</button>
+                    </form>
+                </div>
+            </div>
+        </header>
 
-        <div class="tabs">
-            <!-- 租客功能 -->
-            <button class="tab active" data-url="/house/list" th:if="${session.role == 'user'}">🔍 查询房源</button>
-            <button class="tab" data-url="/rent/form" th:if="${session.role == 'user'}">📝 申请租房</button>
-            <button class="tab" data-url="/rent/list" th:if="${session.role == 'user'}">📋 我的租赁</button>
-            
-            <!-- 房东功能 -->
-            <button class="tab active" data-url="/house/list" th:if="${session.role == 'owner'}">🏢 房源管理</button>
-            <button class="tab" data-url="/house/add" th:if="${session.role == 'owner'}">➕ 发布房源</button>
-            <button class="tab" data-url="/rent/list" th:if="${session.role == 'owner'}">📋 租赁审批</button>
-            
-            <!-- 管理员功能 -->
-            <button class="tab active" data-url="/house/list" th:if="${session.role == 'admin'}">🏠 房源管理</button>
-            <button class="tab" data-url="/owner/list" th:if="${session.role == 'admin'}">🏢 房东管理</button>
-            <button class="tab" data-url="/user/list" th:if="${session.role == 'admin'}">👤 租客管理</button>
-            <button class="tab" data-url="/rent/list" th:if="${session.role == 'admin'}">📋 租赁记录</button>
-            <button class="tab" data-url="/charge/list" th:if="${session.role == 'admin'}">💰 收费管理</button>
-            <button class="tab" data-url="/stats/view" th:if="${session.role == 'admin'}">� 统计报表</button>
-        </div>
+        <main class="main-content">
+            <div class="tabs">
+                <!-- 租客功能 -->
+                <button class="tab active" data-url="/house/list" th:if="${session.role == 'user'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+                    </svg>
+                    查找房源
+                </button>
+                <button class="tab" data-url="/rent/form" th:if="${session.role == 'user'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    </svg>
+                    申请租房
+                </button>
+                <button class="tab" data-url="/rent/list" th:if="${session.role == 'user'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    我的租赁
+                </button>
+                
+                <!-- 房东功能 -->
+                <button class="tab active" data-url="/house/list" th:if="${session.role == 'owner'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    房源管理
+                </button>
+                <button class="tab" data-url="/house/add" th:if="${session.role == 'owner'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                    </svg>
+                    发布房源
+                </button>
+                <button class="tab" data-url="/rent/list" th:if="${session.role == 'owner'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    租赁审批
+                </button>
+                
+                <!-- 管理员功能 -->
+                <button class="tab active" data-url="/house/list" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+                    </svg>
+                    房源管理
+                </button>
+                <button class="tab" data-url="/owner/list" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                    </svg>
+                    房东管理
+                </button>
+                <button class="tab" data-url="/user/list" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z" />
+                    </svg>
+                    租客管理
+                </button>
+                <button class="tab" data-url="/rent/list" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    租赁记录
+                </button>
+                <button class="tab" data-url="/charge/list" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    收费管理
+                </button>
+                <button class="tab" data-url="/stats/view" th:if="${session.role == 'admin'}" onclick="switchTab(this)">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    统计报表
+                </button>
+            </div>
 
-        <div class="content">
             <div class="iframe-container">
                 <iframe id="mainFrame" th:src="@{/house/list}"></iframe>
             </div>
-        </div>
+        </main>
     </div>
 
     <script>
         const mainFrame = document.getElementById('mainFrame');
         
-        // 切换到申请租房页面，带houseId参数
         function switchToRentForm(houseId) {
-            // 找到申请租房的标签并激活它
             const tabs = document.querySelectorAll('.tab');
             tabs.forEach(t => {
                 t.classList.remove('active');
@@ -210,25 +328,15 @@
                     t.classList.add('active');
                 }
             });
-            
-            // 加载带参数的页面
             mainFrame.src = '/rent/form?houseId=' + houseId;
         }
         
-        // 标签页切换逻辑
-        document.querySelectorAll('.tab').forEach(tab => {
-            tab.addEventListener('click', function() {
-                // 移除所有激活状态
-                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
-                
-                // 激活当前标签
-                this.classList.add('active');
-                
-                // 加载对应页面
-                const url = this.getAttribute('data-url');
-                mainFrame.src = url;
-            });
-        });
+        function switchTab(element) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            element.classList.add('active');
+            const url = element.getAttribute('data-url');
+            mainFrame.src = url;
+        }
     </script>
 </body>
 </html>

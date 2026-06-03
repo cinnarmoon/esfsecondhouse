@@ -2,45 +2,192 @@
 <html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>租客管理</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; padding: 20px; background-color: #f5f7fa; }
-        .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
-
-        h2 { color: #333; border-bottom: 2px solid #17a2b8; padding-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
-
-        /* 按钮样式 */
-        .btn { padding: 8px 15px; text-decoration: none; border-radius: 4px; font-size: 14px; color: white; display: inline-block; border: none; cursor: pointer; }
-        .btn-primary { background-color: #007bff; }
-        .btn-success { background-color: #28a745; }
-        .btn-warning { background-color: #ffc107; color: black; }
-        .btn-danger { background-color: #dc3545; }
-        .btn-gray { background-color: #6c757d; }
-        .btn:hover { opacity: 0.9; }
-
-        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
-        th, td { padding: 15px; text-align: left; border-bottom: 1px solid #ddd; }
-        th { background-color: #17a2b8; color: white; } /* 使用青色区分租客模块 */
-        tr:hover { background-color: #f1f1f1; }
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #F8FAFC;
+            min-height: 100vh;
+            padding: 24px 32px;
+        }
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .header-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .header-icon svg {
+            width: 24px;
+            height: 24px;
+            color: white;
+        }
+        .header-text h1 {
+            font-size: 22px;
+            font-weight: 700;
+            color: #134E4A;
+        }
+        .header-text p {
+            font-size: 14px;
+            color: #5D7A75;
+            margin-top: 4px;
+        }
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            background: linear-gradient(135deg, #0F766E 0%, #14B8A6 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(15, 118, 110, 0.3);
+        }
+        .btn-primary svg {
+            width: 18px;
+            height: 18px;
+        }
+        .table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+            overflow: hidden;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        thead {
+            background: #F0FDFA;
+        }
+        th {
+            padding: 16px 20px;
+            text-align: left;
+            font-size: 13px;
+            font-weight: 600;
+            color: #0F766E;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 16px 20px;
+            font-size: 14px;
+            color: #134E4A;
+            border-top: 1px solid #F1F5F9;
+        }
+        tbody tr:hover {
+            background: #F8FAFC;
+        }
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+        .btn-edit {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #FEF3C7;
+            color: #92400E;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            white-space: nowrap;
+        }
+        .btn-edit:hover {
+            background: #FDE68A;
+        }
+        .btn-edit svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
+        .btn-delete {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background: #FEE2E2;
+            color: #991B1B;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border: none;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .btn-delete:hover {
+            background: #FECACA;
+        }
+        .btn-delete svg {
+            width: 16px;
+            height: 16px;
+            flex-shrink: 0;
+        }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <a href="/" class="btn btn-gray">← 返回首页</a>
+<div class="page-header">
+    <div class="header-left">
+        <div class="header-icon">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+        </div>
+        <div class="header-text">
+            <h1>租客列表</h1>
+            <p>管理所有租客信息</p>
+        </div>
+    </div>
+    <a href="/user/add" class="btn-primary">
+        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+        </svg>
+        新增租客
+    </a>
+</div>
 
-    <h2>
-        👤 租客列表
-        <a href="/user/add" class="btn btn-success">+ 新增租客</a>
-    </h2>
-
+<div class="table-container">
     <table>
         <thead>
         <tr>
             <th>ID</th>
             <th>租客姓名</th>
             <th>联系电话</th>
-            <th style="width: 150px;">操作</th>
+            <th style="width: 220px;">操作</th>
         </tr>
         </thead>
         <tbody>
@@ -49,13 +196,22 @@
             <td th:text="${u.name}"></td>
             <td th:text="${u.phone}"></td>
             <td>
-                <!-- 编辑按钮 -->
-                <a th:href="@{/user/edit/{id}(id=${u.userId})}" class="btn btn-warning">编辑</a>
-
-                <!-- 删除按钮 -->
-                <a th:href="@{/user/delete/{id}(id=${u.userId})}"
-                   class="btn btn-danger"
-                   onclick="return confirm('确定要删除这位租客吗？如果他有正在进行的租赁记录可能会失败。');">删除</a>
+                <div class="actions">
+                    <a th:href="@{/user/edit/{id}(id=${u.userId})}" class="btn-edit">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                        </svg>
+                        编辑
+                    </a>
+                    <a th:href="@{/user/delete/{id}(id=${u.userId})}"
+                       class="btn-delete"
+                       onclick="return confirm('确定要删除这位租客吗？如果他有正在进行的租赁记录可能会失败。');">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                        </svg>
+                        删除
+                    </a>
+                </div>
             </td>
         </tr>
         </tbody>
